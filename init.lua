@@ -4,7 +4,8 @@ require("config.telescope")
 require("config.general")
 require("config.treesitter")
 require("config.statusline")
-
+-- LSP config not needed because
+-- it is called later on when actually loading the lsp
 -- Setting Highlight Colors
 
 vim.api.nvim_create_autocmd('FileType', {

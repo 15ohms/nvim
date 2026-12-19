@@ -26,8 +26,6 @@ Here I will put my gripes that I will update in the next "release"
 - Missing some QOL Plugins
 - More Keybinds for tabs and splits
 - Better configuration central
-- LSP setup for more languages
-- Bottom Bar
 - S+k not formatting
 
 # FAQ:
