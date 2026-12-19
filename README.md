@@ -22,11 +22,8 @@ TODO: Update later
 ## Issues/Gripes
 Here I will put my gripes that I will update in the next "release"
 
-- File structure Bad and Inconsistent
 - Missing some QOL Plugins
 - More Keybinds for tabs and splits
-- Better configuration central
-- S+k not formatting
 
 # FAQ:
 - **Font not working?** -- [click here](https://github.com/MeanderingProgrammer/render-markdown.nvim/wiki/Fonts)

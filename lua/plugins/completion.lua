@@ -5,6 +5,8 @@ return {
 
   version = '1.*',
   opts = {
+	  --TS ugly ik but idc :3
+	  signature = {enabled = true},
     -- 'default' (recommended) for mappings similar to built-in completions (C-y to accept)
     -- 'super-tab' for mappings similar to vscode (tab to accept)
     -- 'enter' for enter to accept
@@ -17,8 +19,11 @@ return {
     -- C-k: Toggle signature help (if signature.enabled = true)
     --
     -- See :h blink-cmp-config-keymap for defining your own keymap
-    keymap = { preset = 'default' },
+    keymap = {
+		preset = 'default',
 
+		['<Enter>'] = {'accept', 'fallback'}
+},
     appearance = {
       -- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
       -- Adjusts spacing to ensure icons are aligned
