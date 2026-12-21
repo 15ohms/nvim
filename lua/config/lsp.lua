@@ -26,3 +26,4 @@ vim.lsp.config("neocmake", {
     -- If none, just enable it
 })
 vim.lsp.enable("neocmake")
+
