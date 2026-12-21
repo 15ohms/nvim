@@ -8,6 +8,19 @@ require("config.statusline")
 -- it is called later on when actually loading the lsp
 -- Setting Highlight Colors
 
+vim.api.nvim_create_autocmd("BufWritePre", {
+  pattern = { "*.c", "*.h", "*.cc", "*.cpp", "*.cxx", "*.hpp" },
+  callback = function()
+    vim.lsp.buf.format({
+      filter = function(client)
+        return client.name == "clangd"
+      end,
+      timeout_ms = 2000,
+    })
+  end,
+})
+
+
 vim.api.nvim_create_autocmd('FileType', {
   pattern = { 'lua', 'python', 'javascript', 'c', 'cpp' },  -- Add your filetypes
   callback = function()

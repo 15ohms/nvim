@@ -14,8 +14,7 @@ tree-sitter-cli [***Installed with your distro's package manager***] | So that t
 
 ## Reccomended
 [fd](https://github.com/sharkdp/fd) | For better telescope search
-[some system deps](https://github.com/MeanderingProgrammer/render-markdown.nvim/wiki/Fonts) | For shit
-TODO: Update later
+slang (installed via distro package manager, because this is my nvim config >:3)
 
 [ripgrep](https://github.com/BurntSushi/ripgrep) | For telescope livegrep
 
