@@ -31,7 +31,7 @@ return {
   opts = {
     auto_format = true,
     inlay_hints = true,
-    slangd_path = "/home/bence/storage/vulkansdk/1.4.357.0/x86_64/bin",
+    slangd_path = "/home/bence/storage/vulkansdk/1.4.357.0/x86_64/bin/slangd",
   },
 }
 }
