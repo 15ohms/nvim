@@ -1,3 +1,4 @@
+-- Original comments left to stay informative and for reference
 return {
 	{
   'saghen/blink.cmp',
@@ -49,3 +50,4 @@ return {
   opts_extend = { "sources.default" }
 }
 }
+

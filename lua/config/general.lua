@@ -1,9 +1,8 @@
--- This configuration is for general Vim configuration. For plugin specific configuration, see the plugin-folder in this directory. If there is none, the plugin is used in default mode with no extra configuration.
+-- COLORSCHEME / THEMING
+vim.cmd[[colorscheme kanagawa]]
 
-local map = function(mode, keys, func, description)
-	vim.keymap.set(mode, keys, func, {desc = description}) end
-
-map("n", "<leader>fe", ":Ex<cr>", "[F]ind [F]iles")
+-- VIM OPTIONS
+vim.g.mapleader = " "
 
 vim.opt.tabstop = 2
 vim.opt.shiftwidth = 2
@@ -12,19 +11,28 @@ vim.opt.softtabstop = 2
 vim.opt.number = true
 vim.opt.relativenumber = true
 
--- Tabs and Panes and all that shit
-map("n", "<C-t>", ":tabnew<cr>", "Press <C-t> in your browser.")
-map("n", "<C-w>", ":tabclose<cr>", "Press <C-w> in your browser.")
-map("n", "<C-v>", ":vsplit<cr>", "Split [V]ertically")
-map("n", "<C-h>", ":split<cr>", "[S]plit")
-vim.keymap.set("n", "H", vim.diagnostic.open_float, { -- I KNOW ITS UGLY I NEEDA FIX IT FAST 
-  desc = "Show diagnostics",
+vim.api.nvim_create_autocmd("BufWritePre", {
+  callback = function(args)
+    local ext = vim.fn.fnamemodify(args.file, ":e"):lower()
+    if vim.tbl_contains({ "cpp", "hpp", "h", "c", "cxx" }, ext) then
+      vim.lsp.buf.format({ bufnr = args.buf, name = "clangd" })
+    end
+  end,
 })
 
 
-map("n", "<C-S-h>", "<C-w>h", "Vim keybinds do I need say more?")
-map("n", "<C-S-j>", "<C-w>j", "Vim keybinds do I need say more?")
-map("n", "<C-S-k>", "<C-w>k", "Vim keybinds do I need say more?")
-map("n", "<C-S-l>", "<C-w>l", "Vim keybinds do I need say more?")
--- Cycle through tabs with gt and gT
+-- VIM KEYBINDS
+local map = function(mode, keys, func, desc)
+	vim.keymap.set(mode, keys, func, {desc = desc})
+end
 
+map("n", "<C-t>", ":tabnew<cr>", "Creates a new tab")
+map("n", "<C-S-w>", ":tabclose<cr>", "Closes focused tab")
+map("n", "<C-v>", ":vsplit<cr>", "Splits Tab [V]ertically")
+map("n", "<C-h>", ":split<cr>", "Splits [H]orizontally")
+map("n", "<leader>fe", ":Ex<cr>", "[F]ile [E]xplorer")
+map("n", "H", "vim.diagnostic.open_float", "Show [H]elp")
+
+-- NOW AT THE END: LOAD THE PLUGIN SETTINGS
+require("config.editor")
+require("config.telescope")

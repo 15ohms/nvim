@@ -1,4 +1,4 @@
-vim.lsp.config('lua_ls', {
+vim.lsp.config('lua-language-server', {
   settings = {
     Lua = {
       runtime = { version = 'LuaJIT' },
@@ -26,4 +26,3 @@ vim.lsp.config("neocmake", {
     -- If none, just enable it
 })
 vim.lsp.enable("neocmake")
-

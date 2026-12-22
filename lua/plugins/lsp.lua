@@ -1,4 +1,15 @@
+-- LSPs Should be install SYSTEM LEVEL!!!!
 return {
+	{
+  "mason-org/mason-lspconfig.nvim",
+  opts = {
+    ensure_installed = { "lua_ls" },
+  },
+  dependencies = {
+    { "mason-org/mason.nvim", opts = {} },
+    "neovim/nvim-lspconfig",
+  },
+},
   {
     "williamboman/mason.nvim",
     lazy = false,
@@ -22,17 +33,5 @@ return {
       require("config.lsp")
     end,
   },
-	{
-  "pixelsandpointers/slang.nvim",
-  dependencies = {
-    "neovim/nvim-lspconfig",
-    "nvim-treesitter/nvim-treesitter",
-  },
-  opts = {
-    auto_format = true,
-    inlay_hints = true,
-    slangd_path = "/home/bence/storage/vulkansdk/1.4.357.0/x86_64/bin/slangd",
-  },
-}
 }
 
