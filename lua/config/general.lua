@@ -31,7 +31,9 @@ map("n", "<C-S-w>", ":tabclose<cr>", "Closes focused tab")
 map("n", "<C-v>", ":vsplit<cr>", "Splits Tab [V]ertically")
 map("n", "<C-h>", ":split<cr>", "Splits [H]orizontally")
 map("n", "<leader>fe", ":Ex<cr>", "[F]ile [E]xplorer")
-map("n", "H", "vim.diagnostic.open_float", "Show [H]elp")
+vim.keymap.set("n", "H", vim.diagnostic.open_float, {
+  desc = "Show diagnostics",
+})
 
 -- NOW AT THE END: LOAD THE PLUGIN SETTINGS
 require("config.editor")
